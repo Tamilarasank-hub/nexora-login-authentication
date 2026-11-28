@@ -2,6 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+const API_URL = import.meta.env.VITE_API_URL;
 
 
 function Login() {
@@ -51,8 +52,10 @@ function Login() {
 
             setLoading(true);
 
+            const API_URL = import.meta.env.VITE_API_URL;
+
             const response = await axios.post(
-                "http://localhost:5000/api/login",
+                `${API_URL}/api/login`,
                 {
                     email,
                     password
@@ -154,13 +157,13 @@ function Login() {
 
                 <div className="login-footer">
 
-    <p>Don't have an account?</p>
+                    <p>Don't have an account?</p>
 
-    <Link to="/register">
-        Create Account
-    </Link>
+                    <Link to="/register">
+                        Create Account
+                    </Link>
 
-</div>
+                </div>
 
             </div>
 

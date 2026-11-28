@@ -2,6 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Register() {
 
@@ -63,7 +64,7 @@ function Register() {
 
             // Send registration details to backend
             const response = await axios.post(
-                "http://localhost:5000/api/register",
+                `${API_URL}/api/register`,
                 {
                     name,
                     email,
