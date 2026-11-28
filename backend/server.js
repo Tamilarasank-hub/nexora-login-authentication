@@ -8,14 +8,21 @@ require("dotenv").config();
 const app = express();
 
 // Middleware
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://nexora-frontend-esxin.vercel.app",
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
-    origin: "http://localhost:5173"
+  origin: allowedOrigins,
+  credentials: true
 }));
 
 app.use(express.json());
 
 // Temporary user storage
-let users = [];
+let users = []
 
 // Add default demo account
 async function createDemoUser() {
